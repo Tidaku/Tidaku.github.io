@@ -53,7 +53,6 @@
         <a href="#ecrans">Les 3 écrans</a>
         <a href="#fonctionnement">Fonctionnement</a>
         <a href="#securite">Sécurité</a>
-        <a href="#evolutions">Évolutions</a>
         <a href="#bilan">Bilan</a>
       </nav>
     </div>
@@ -187,38 +186,6 @@
         seule, sans mot de passe. Pour la mise en production, il est prévu de la remplacer par le
         <strong>SSO de Polytechnique</strong> (l'authentification unique déjà utilisée par l'école).
       </p>
-    </div>
-  </section>
-
-  <!-- ========== ÉVOLUTIONS ========== -->
-  <section id="evolutions">
-    <div class="wrap">
-      <p class="eyebrow">Évolutions</p>
-      <h2>Du prototype à Tomcat / JSP</h2>
-      <div class="compare">
-        <div class="card">
-          <h3>Version 1 : prototype</h3>
-          <ul>
-            <li>Serveur <code>HttpServer</code> intégré à Java, sans framework.</li>
-            <li>Les pages HTML sont construites directement dans le code Java.</li>
-            <li>Rapide à démarrer, idéal pour tester la connexion à Asana.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Version 2 : Tomcat / JSP</h3>
-          <ul>
-            <li>Passage sur un serveur <strong>Tomcat</strong>, standard pour les applications web Java.</li>
-            <li>Le code Java (servlets) traite les requêtes ; l'affichage est dans des pages <strong>JSP</strong>.</li>
-            <li>On réutilise les fichiers HTML / CSS de la maquette, et le code est mieux séparé.</li>
-          </ul>
-        </div>
-      </div>
-      <h3 style="margin-top:28px">Pistes pour la suite</h3>
-      <ul class="progress">
-        <li><span class="badge todo">À venir</span> Connexion par le SSO de Polytechnique.</li>
-        <li><span class="badge todo">À venir</span> Compte de service Asana pour signer les commentaires.</li>
-        <li><span class="badge todo">À venir</span> Tests automatisés JUnit et mise en cache des appels à l'API.</li>
-      </ul>
     </div>
   </section>
 
