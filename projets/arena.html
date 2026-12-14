@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projet Arena — Tiago Da Cunha</title>
+  <meta name="description" content="Projet Arena : application web de réservation de terrains de sport, réalisée en groupe en BTS SIO.">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">Tiago <span>Da Cunha</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../#presentation">Présentation</a>
+      <a href="../#parcours">Parcours</a>
+      <a href="../#stages">Stages</a>
+      <a href="../#competences">Compétences</a>
+      <a href="../#projets" aria-current="page">Projets</a>
+      <a href="../veille.html">Veille</a>
+      <a href="../#synthese">Synthèse E5</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ========== EN-TÊTE ========== -->
+  <section class="project-hero">
+    <div class="wrap">
+      <p class="eyebrow"><a href="../#projets">Projets</a> · Projet de groupe</p>
+      <h1>Arena — réservation de terrains de sport</h1>
+      <p class="lead">
+        Arena est une application web pour trouver et réserver un terrain de sport (football,
+        basket, tennis, padel…). L'utilisateur répond à un court questionnaire (sport, lieu,
+        créneau), trie et filtre les terrains disponibles, puis réserve en quelques clics.
+      </p>
+      <ul class="meta">
+        <li><strong>Période :</strong> septembre 2026 à aujourd'hui</li>
+        <li><strong>Équipe :</strong> 5 étudiants (2 SLAM, 3 SISR)</li>
+        <li><strong>Mon rôle :</strong> l'application (Laravel), option SLAM</li>
+        <li><strong>Technologies :</strong> Laravel (PHP), MySQL, Git / GitHub</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/Tidaku/arena" target="_blank" rel="noopener">Code source sur GitHub</a>
+        <a class="btn" href="https://github.com/Tidaku/arena/tree/main/docs" target="_blank" rel="noopener">Documentation (MCD, dictionnaire de données)</a>
+      </div>
+      <nav class="toc" aria-label="Sommaire">
+        <a href="#contexte">Contexte</a>
+        <a href="#equipe">L'équipe</a>
+        <a href="#mcd">Base de données</a>
+        <a href="#requete">La requête clé</a>
+        <a href="#avancement">Avancement</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ========== CONTEXTE ========== -->
+  <section id="contexte">
+    <div class="wrap">
+      <p class="eyebrow">Contexte</p>
+      <h2>Le besoin</h2>
+      <p>
+        Trouver un terrain libre près de chez soi est compliqué : il faut chercher complexe par
+        complexe, appeler, et on ne sait pas si le créneau est disponible. Arena regroupe les
+        terrains de plusieurs complexes sportifs au même endroit.
+      </p>
+      <p>
+        Le projet est conçu <strong>comme une start-up</strong> : analyse du besoin, répartition
+        des rôles, planning, puis réalisation.
+      </p>
+      <ul class="levels">
+        <li><strong>Rechercher</strong><span>Choisir un sport, un lieu et un créneau.</span></li>
+        <li><strong>Trier et filtrer</strong><span>Par prix, distance, capacité, terrain couvert ou éclairé, vestiaires, gratuit.</span></li>
+        <li><strong>Réserver</strong><span>Réserver un créneau libre et retrouver ses réservations dans « Mes réservations ».</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== ÉQUIPE ========== -->
+  <section id="equipe">
+    <div class="wrap">
+      <p class="eyebrow">Organisation</p>
+      <h2>L'équipe et les rôles</h2>
+      <div class="compare">
+        <div class="card">
+          <h3>SLAM (2 étudiants, dont moi)</h3>
+          <ul>
+            <li>Développement de l'application avec Laravel.</li>
+            <li>Conception de la base de données (MCD, script SQL).</li>
+            <li>Requêtes de recherche, de filtres et de réservation.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>SISR (3 étudiants)</h3>
+          <ul>
+            <li>Serveur, réseau et hébergement de l'application.</li>
+            <li>Organisation du support : formulaire « Aide » et GLPI (niveaux N1, N2, N3).</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note" style="margin-top:20px">
+        <strong>Travail en équipe :</strong> un dépôt GitHub commun pour partager le code et
+        garder l'historique de chaque modification.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== BASE DE DONNÉES ========== -->
+  <section id="mcd">
+    <div class="wrap">
+      <p class="eyebrow">Modélisation</p>
+      <h2>La base de données</h2>
+      <p>
+        Cinq entités : <strong>client</strong>, <strong>réservation</strong>,
+        <strong>terrain</strong>, <strong>complexe</strong> et <strong>sport</strong>.
+        Un client fait des réservations, chaque réservation concerne un terrain, et chaque
+        terrain appartient à un complexe et n'accueille qu'un seul sport.
+      </p>
+      <figure class="shot white">
+        <a href="../assets/img/arena/mcd.png" target="_blank"><img src="../assets/img/arena/mcd.png" alt="MCD d'Arena : entités Client, Réservation, Terrain, Complexe et Sport, reliées par les associations effectue, concerne, appartient et pratique" loading="lazy"></a>
+        <figcaption>MCD d'Arena (cliquer pour agrandir).</figcaption>
+      </figure>
+      <h3 style="margin-top:28px">Quelques règles de gestion</h3>
+      <ul>
+        <li>Le mot de passe est <strong>haché</strong>, jamais stocké en clair.</li>
+        <li>Une adresse e-mail ne peut servir qu'à un seul compte (contrainte <code>UNIQUE</code>).</li>
+        <li>Le prix de la réservation est <strong>enregistré</strong> au moment de la réservation, car le tarif du terrain peut changer ensuite.</li>
+        <li>Des contraintes <code>CHECK</code> refusent les données incohérentes : prix négatif, heure de fin avant l'heure de début…</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== REQUÊTE CLÉ ========== -->
+  <section id="requete">
+    <div class="wrap">
+      <p class="eyebrow">Code</p>
+      <h2>La requête clé : le créneau est-il libre ?</h2>
+      <p>
+        Avant d'accepter une réservation, il faut vérifier qu'elle ne chevauche pas une autre.
+        Deux créneaux se chevauchent si le nouveau commence <strong>avant la fin</strong> de
+        l'autre <strong>et</strong> finit <strong>après son début</strong>.
+      </p>
+<pre class="code"><span class="k">SELECT</span> id_reserv, heure_debut_reserv, heure_fin_reserv
+<span class="k">FROM</span> reservation
+<span class="k">WHERE</span> id_terrain = 1
+  <span class="k">AND</span> date_seance_reserv = '2026-12-02'
+  <span class="k">AND</span> statut_reserv = 'confirmée'
+  <span class="k">AND</span> '19:00' &lt; heure_fin_reserv
+  <span class="k">AND</span> '20:00' &gt; heure_debut_reserv;</pre>
+      <p class="note" style="margin-top:16px">
+        <strong>Résultat :</strong> 0 ligne, le créneau de 19 h à 20 h est libre ; 1 ligne ou
+        plus, il est déjà pris. Une réservation annulée ne bloque pas le créneau.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== AVANCEMENT ========== -->
+  <section id="avancement">
+    <div class="wrap">
+      <p class="eyebrow">Avancement</p>
+      <h2>Où en est le projet ?</h2>
+      <ul class="progress">
+        <li><span class="badge ok">Fait</span> MCD et dictionnaire de données (5 entités, 42 propriétés).</li>
+        <li><span class="badge ok">Fait</span> Script de création de la base MySQL, avec des données de test.</li>
+        <li><span class="badge ok">Fait</span> Requêtes clés : créneau libre, filtres, tri par distance, « Mes réservations ».</li>
+        <li><span class="badge todo">En cours</span> Application Laravel : pages de recherche et de réservation.</li>
+        <li><span class="badge todo">À venir</span> Version 2 : paiement en ligne (en mode test) et carte des terrains.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Tiago Da Cunha</span>
+    <a href="../">← Retour au portfolio</a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stage ONAGIT — Tiago Da Cunha</title>
+  <meta name="description" content="Stage de 1re année BTS SIO chez ONAGIT : interface web de suivi des demandes de moyens de l'École Polytechnique, connectée à l'API Asana.">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">Tiago <span>Da Cunha</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../#presentation">Présentation</a>
+      <a href="../#parcours">Parcours</a>
+      <a href="../#stages" aria-current="page">Stages</a>
+      <a href="../#competences">Compétences</a>
+      <a href="../#projets">Projets</a>
+      <a href="../veille.html">Veille</a>
+      <a href="../#synthese">Synthèse E5</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ========== EN-TÊTE ========== -->
+  <section class="project-hero">
+    <div class="wrap">
+      <p class="eyebrow"><a href="../#stages">Stages</a> · 1<sup>re</sup> année</p>
+      <h1>Stage ONAGIT — suivi des demandes de moyens</h1>
+      <p class="lead">
+        Pendant mon stage chez ONAGIT, prestataire informatique de l'École Polytechnique, j'ai
+        développé une interface web qui permet aux personnes de l'école de suivre l'avancement
+        de leurs demandes de moyens. Le site récupère les données directement dans Asana, l'outil
+        de gestion de projet utilisé par les équipes de Polytechnique.
+      </p>
+      <ul class="meta">
+        <li><strong>Période :</strong> du 13 mai au 17 juin 2026 (5 semaines)</li>
+        <li><strong>Entreprise :</strong> ONAGIT</li>
+        <li><strong>Client :</strong> École Polytechnique</li>
+        <li><strong>Mon rôle :</strong> développeur de l'application (analyse du besoin, code, documentation)</li>
+        <li><strong>Technologies :</strong> Java, API REST Asana, HTML / CSS, Tomcat / JSP</li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/Tidaku/polytechnique-demandes-moyens" target="_blank" rel="noopener">Code source sur GitHub</a>
+        <a class="btn" href="https://github.com/Tidaku/polytechnique-demandes-moyens#readme" target="_blank" rel="noopener">Documentation (installation, limites)</a>
+      </div>
+      <nav class="toc" aria-label="Sommaire">
+        <a href="#contexte">Contexte</a>
+        <a href="#ecrans">Les 3 écrans</a>
+        <a href="#fonctionnement">Fonctionnement</a>
+        <a href="#securite">Sécurité</a>
+        <a href="#evolutions">Évolutions</a>
+        <a href="#bilan">Bilan</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ========== CONTEXTE ========== -->
+  <section id="contexte">
+    <div class="wrap">
+      <p class="eyebrow">Contexte</p>
+      <h2>Le besoin</h2>
+      <p>
+        À l'École Polytechnique, le personnel peut demander des <strong>moyens</strong> pour ses
+        événements : salles, restauration, matériel audiovisuel, encadrement sportif… Les demandes
+        sont saisies dans un formulaire qui crée une tâche dans <strong>Asana</strong>, où les
+        équipes de l'école les traitent.
+      </p>
+      <p>
+        Problème : une fois sa demande envoyée, <strong>le demandeur ne voit plus rien</strong>. Il
+        ne sait pas si elle est acceptée, en cours ou bloquée, et doit relancer les équipes par
+        e-mail.
+      </p>
+      <p class="note">
+        <strong>Ma mission :</strong> créer une interface web où chaque demandeur se connecte et
+        voit l'état de ses propres demandes, sans ressaisie : les données viennent directement
+        d'Asana.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== LES 3 ÉCRANS ========== -->
+  <section id="ecrans">
+    <div class="wrap">
+      <p class="eyebrow">Réalisation</p>
+      <h2>Les 3 écrans de l'application</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>1. Connexion</h3>
+          <p>
+            Le demandeur saisit son adresse e-mail. Le serveur crée une session et l'envoie au
+            navigateur dans un cookie.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. Suivi</h3>
+          <p>
+            La liste de <strong>ses</strong> demandes uniquement, classées par état (nouvelles,
+            en cours…), comme dans les sections du projet Asana.
+          </p>
+        </div>
+        <div class="card">
+          <h3>3. Détail</h3>
+          <p>
+            Toutes les informations d'une demande : informations principales, moyens demandés,
+            étapes de validation, avec un formulaire pour ajouter un commentaire qui apparaît
+            directement dans Asana.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FONCTIONNEMENT ========== -->
+  <section id="fonctionnement">
+    <div class="wrap">
+      <p class="eyebrow">Architecture</p>
+      <h2>Comment ça fonctionne</h2>
+      <div class="tiers">
+        <div class="tier">
+          <div class="name">Navigateur <small>HTML / CSS</small></div>
+          <p>Le demandeur utilise les 3 écrans.</p>
+        </div>
+        <div class="tier-arrow">↓ requêtes HTTP (avec le cookie de session)</div>
+        <div class="tier">
+          <div class="name">Serveur Java <small>HttpServer puis Tomcat / JSP</small></div>
+          <p>Vérifie la session, interroge Asana, garde seulement les demandes de l'utilisateur et construit la page.</p>
+        </div>
+        <div class="tier-arrow">↓ API REST (jeton d'accès)</div>
+        <div class="tier">
+          <div class="name">Asana <small>API REST, réponses JSON</small></div>
+          <p>Contient les demandes (tâches), leurs champs et leurs commentaires.</p>
+        </div>
+      </div>
+
+      <div class="compare" style="margin-top:28px">
+        <div class="card">
+          <h3>Connexion à l'API Asana</h3>
+          <ul>
+            <li>Le serveur envoie des requêtes HTTP à l'API d'Asana avec un <strong>jeton d'accès</strong> (token).</li>
+            <li>Il lit la liste des tâches du projet, puis le détail de chaque tâche.</li>
+            <li>Pour un commentaire, il envoie une requête <code>POST</code> qui l'ajoute à la tâche.</li>
+            <li>Le jeton est rangé dans un fichier de configuration, <strong>pas dans le code</strong> publié sur GitHub.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Lecture du JSON « à la main »</h3>
+          <ul>
+            <li>Asana répond en <strong>JSON</strong>. J'ai écrit mes propres méthodes pour en extraire les champs (recherche de texte et expressions régulières), sans bibliothèque externe.</li>
+            <li>Avantage : j'ai bien compris la structure d'un JSON et le projet n'a aucune dépendance.</li>
+            <li>Limite : c'est fragile si le format change. Pour la suite, une bibliothèque comme Jackson ou Gson serait plus fiable.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SÉCURITÉ ========== -->
+  <section id="securite">
+    <div class="wrap">
+      <p class="eyebrow">Sécurité</p>
+      <h2>Ce que j'ai mis en place</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Sessions</h3>
+          <ul>
+            <li>Identifiant de session aléatoire de 48 caractères, généré avec <code>SecureRandom</code> : impossible à deviner.</li>
+            <li>Cookie <code>HttpOnly</code> : le JavaScript de la page ne peut pas le lire (protection contre le vol par XSS).</li>
+            <li>Aucun identifiant d'utilisateur dans l'adresse de la page.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Droits d'accès</h3>
+          <ul>
+            <li>Chaque utilisateur ne voit que ses propres demandes (filtre sur son adresse e-mail).</li>
+            <li>Si quelqu'un modifie le numéro de demande dans l'adresse, le serveur vérifie qu'elle lui appartient (protection IDOR).</li>
+            <li>Les commentaires sont échappés avant l'envoi à Asana pour éviter les injections.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note" style="margin-top:20px">
+        <strong>Limite assumée du prototype :</strong> la connexion se fait avec l'adresse e-mail
+        seule, sans mot de passe. Pour la mise en production, il est prévu de la remplacer par le
+        <strong>SSO de Polytechnique</strong> (l'authentification unique déjà utilisée par l'école).
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== ÉVOLUTIONS ========== -->
+  <section id="evolutions">
+    <div class="wrap">
+      <p class="eyebrow">Évolutions</p>
+      <h2>Du prototype à Tomcat / JSP</h2>
+      <div class="compare">
+        <div class="card">
+          <h3>Version 1 : prototype</h3>
+          <ul>
+            <li>Serveur <code>HttpServer</code> intégré à Java, sans framework.</li>
+            <li>Les pages HTML sont construites directement dans le code Java.</li>
+            <li>Rapide à démarrer, idéal pour tester la connexion à Asana.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Version 2 : Tomcat / JSP</h3>
+          <ul>
+            <li>Passage sur un serveur <strong>Tomcat</strong>, standard pour les applications web Java.</li>
+            <li>Le code Java (servlets) traite les requêtes ; l'affichage est dans des pages <strong>JSP</strong>.</li>
+            <li>On réutilise les fichiers HTML / CSS de la maquette, et le code est mieux séparé.</li>
+          </ul>
+        </div>
+      </div>
+      <h3 style="margin-top:28px">Pistes pour la suite</h3>
+      <ul class="progress">
+        <li><span class="badge todo">À venir</span> Connexion par le SSO de Polytechnique.</li>
+        <li><span class="badge todo">À venir</span> Compte de service Asana pour signer les commentaires.</li>
+        <li><span class="badge todo">À venir</span> Tests automatisés JUnit et mise en cache des appels à l'API.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== BILAN ========== -->
+  <section id="bilan">
+    <div class="wrap">
+      <p class="eyebrow">Bilan</p>
+      <h2>Ce que ce stage m'a apporté</h2>
+      <div class="compare">
+        <div class="card">
+          <h3>Compétences techniques</h3>
+          <ul>
+            <li>Utiliser une API REST externe (authentification par jeton, requêtes GET et POST).</li>
+            <li>Lire et exploiter des données JSON.</li>
+            <li>Gérer des sessions et des droits d'accès dans une application web.</li>
+            <li>Découvrir Tomcat, les servlets et les JSP.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Compétences professionnelles</h3>
+          <ul>
+            <li>Comprendre le besoin d'un client réel et le traduire en écrans.</li>
+            <li>Livrer un prototype qui fonctionne, puis le faire évoluer.</li>
+            <li>Documenter mon travail (README, installation, limites connues).</li>
+            <li>Ne jamais publier de données sensibles (jeton d'accès) dans le code.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Tiago Da Cunha</span>
+    <a href="../">← Retour au portfolio</a>
+  </div>
+</footer>
+
+</body>
+</html>
